@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * Tailwind v4 is configured in CSS rather than tailwind.config.js. Everything
+ * below is design *tokens* — no component ever hardcodes a hex value, so the
+ * whole app re-themes from this one file.
+ *
+ * Colours are in oklch because it is perceptually uniform: lightening a swatch
+ * by 0.05 looks like the same step whether the hue is amber or blue, which keeps
+ * the light and dark ramps consistent without hand-tuning every value.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  /* Warm, appetising neutrals — a food app should not look like a bank. */
+  --background: oklch(0.994 0.004 90);
+  --foreground: oklch(0.21 0.02 55);
+
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+
+  /* Accent: a deep, slightly red amber. Reads as "hot food", not "warning". */
+  --primary: oklch(0.605 0.196 39);
+  --primary-foreground: oklch(0.99 0.01 80);
+
+  --secondary: oklch(0.962 0.012 80);
+  --secondary-foreground: oklch(0.26 0.025 50);
+
+  --muted: oklch(0.962 0.008 85);
+  --muted-foreground: oklch(0.52 0.02 60);
+
+  --accent: oklch(0.955 0.025 75);
+  --accent-foreground: oklch(0.28 0.04 45);
+
+  --destructive: oklch(0.577 0.201 25);
+  --destructive-foreground: oklch(0.985 0.005 80);
+
+  --success: oklch(0.58 0.13 155);
+  --success-foreground: oklch(0.99 0.01 150);
+
+  --border: oklch(0.9 0.008 80);
+  --input: oklch(0.9 0.008 80);
+  --ring: oklch(0.605 0.196 39 / 45%);
+
+  /*
+   * Order status hues. Deliberately a *sequence* — amber, orange, blue, green —
+   * so the timeline reads as forward progress rather than five unrelated tags.
+   */
+  --status-received: oklch(0.72 0.15 75);
+  --status-preparing: oklch(0.66 0.18 45);
+  --status-out-for-delivery: oklch(0.62 0.16 250);
+  --status-delivered: oklch(0.6 0.14 155);
+  --status-cancelled: oklch(0.6 0.02 60);
+}
+
+.dark {
+  --background: oklch(0.165 0.012 60);
+  --foreground: oklch(0.955 0.008 85);
+
+  --card: oklch(0.21 0.014 58);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.225 0.014 58);
+  --popover-foreground: var(--foreground);
+
+  /* Lifted and slightly desaturated: the same hue at light-mode chroma would
+     glare against a dark background. */
+  --primary: oklch(0.71 0.17 48);
+  --primary-foreground: oklch(0.18 0.03 45);
+
+  --secondary: oklch(0.27 0.016 58);
+  --secondary-foreground: oklch(0.94 0.01 85);
+
+  --muted: oklch(0.255 0.014 58);
+  --muted-foreground: oklch(0.7 0.018 70);
+
+  --accent: oklch(0.3 0.03 50);
+  --accent-foreground: oklch(0.95 0.02 80);
+
+  --destructive: oklch(0.63 0.19 25);
+  --destructive-foreground: oklch(0.98 0.01 60);
+
+  --success: oklch(0.68 0.14 155);
+  --success-foreground: oklch(0.17 0.03 150);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.71 0.17 48 / 50%);
+
+  --status-received: oklch(0.78 0.14 78);
+  --status-preparing: oklch(0.74 0.16 48);
+  --status-out-for-delivery: oklch(0.7 0.15 250);
+  --status-delivered: oklch(0.72 0.14 158);
+  --status-cancelled: oklch(0.62 0.02 60);
+}
+
+/*
+ * @theme inline exposes the tokens above as Tailwind utilities, so `bg-card`,
+ * `text-muted-foreground` and `border-border` all resolve from the variables and
+ * automatically follow the light/dark switch.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-received: var(--status-received);
+  --color-status-preparing: var(--status-preparing);
+  --color-status-out-for-delivery: var(--status-out-for-delivery);
+  --color-status-delivered: var(--status-delivered);
+  --color-status-cancelled: var(--status-cancelled);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    /* Anchor links and "back to menu" jumps glide instead of teleporting. */
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Prevents layout shift when a dialog locks scrolling. */
+    scrollbar-gutter: stable;
+  }
+
+  /* Visible focus for keyboard users, invisible for mouse users. */
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+
+  /* Respect a user's reduced-motion preference rather than overriding it. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Subtle warm glow behind the hero — one place, not repeated per page. */
+  .bg-app-gradient {
+    background-image:
+      radial-gradient(60rem 30rem at 15% -10%, oklch(from var(--primary) l c h / 12%), transparent),
+      radial-gradient(50rem 25rem at 95% 0%, oklch(from var(--status-out-for-delivery) l c h / 8%), transparent);
+  }
+
+  /* Skeletons and the live-status dot. */
+  .animate-pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}

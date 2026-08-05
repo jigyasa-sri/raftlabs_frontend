@@ -145,7 +145,7 @@ export function LoginPage() {
 
         {/* Seeded by db/sql/06_seed.sql — saves a reviewer from registering. */}
         <div className="bg-muted/40 mt-4 rounded-lg border p-3 text-center">
-          <p className="text-muted-foreground text-xs">Demo accounts (from the database seed)</p>
+          <p className="text-muted-foreground text-xs">Demo accounts</p>
           <div className="mt-2 flex flex-col gap-1.5">
             <DemoAccount
               email="customer@raftlabs.dev"
